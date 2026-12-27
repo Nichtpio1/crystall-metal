@@ -18,8 +18,8 @@ Draws Minecraft: Java Edition with Apple's Metal, without OpenGL in between. Wit
 | Minecraft | How | Shader packs |
 | --- | --- | --- |
 | 1.21.6 to 1.21.11 | Fabric mod (`mods/crystall-metal`) | yes |
-| 26.1 to 26.3 | Java agent, no Fabric needed (`mods/crystall-metal-26`) | yes |
-| 26.4 | Java agent | not yet |
+| 26.1 to 26.3 | Mac: Fabric mod. iPhone and iPad: Java agent, no Fabric needed (`mods/crystall-metal-26`) | yes |
+| 26.4 | The same | not yet |
 | Older versions, iPhone and iPad only | Crystall GL: OpenGL translated to Metal (`mods/crystall-gl`) | through Iris or OptiFine, or with the built-in Crystall shader |
 
 It does not run together with Sodium, Iris or other mods that draw the game themselves.
@@ -38,7 +38,7 @@ It does not run together with Sodium, Iris or other mods that draw the game them
 
 ## Build it
 
-You need a Mac with Xcode, CMake, Python 3, Java 21 and Gradle 9.2.
+You need a Mac with Xcode, CMake, Python 3, Java 21, Gradle 9.2, and Java 25 for Minecraft 26.x (its folder in `JAVA_HOME_25_ARM64`).
 
 The mod for Macs, with the engine inside:
 

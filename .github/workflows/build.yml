@@ -23,6 +23,11 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+      # Minecraft 26.1 and later is made with Java 25. The last one here is the one that is used for the rest
+      - uses: actions/setup-java@v4
+        with:
+          java-version: 25
+          distribution: temurin
       - uses: actions/setup-java@v4
         with:
           java-version: 21

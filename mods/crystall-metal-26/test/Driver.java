@@ -22,13 +22,22 @@ public final class Driver {
     private static final StringBuilder TIMES = new StringBuilder();
 
     public static void premain(String args, Instrumentation i) {
+        // Touching Minecraft's classes too early would start them in the wrong order
+        start(() -> java.util.Arrays.stream(i.getAllLoadedClasses()).anyMatch(c -> c.getName().equals("net.minecraft.client.gui.screens.TitleScreen")));
+    }
+
+    /** As a mod: Minecraft is being made when it gets here */
+    public static void fabric() {
+        start(() -> true);
+    }
+
+    private static void start(java.util.function.BooleanSupplier ready) {
         Thread t = new Thread(() -> {
             int code = 0;
             try {
-                // Touching Minecraft's classes too early would start them in the wrong order
-                while (java.util.Arrays.stream(i.getAllLoadedClasses()).noneMatch(c -> c.getName().equals("net.minecraft.client.gui.screens.TitleScreen"))) {
+                do {
                     Thread.sleep(1000);
-                }
+                } while (!ready.getAsBoolean());
                 play();
                 System.out.println("[Driver] finished");
             } catch (Throwable e) {
@@ -99,6 +108,18 @@ public final class Driver {
             f.complete(null);
         });
         f.get(60, TimeUnit.SECONDS);
+    }
+
+    /** Daylight on the platform, as the server knows it and as the game shows it: a mod that only draws can't change the first */
+    private static void light(String name) throws Exception {
+        for (int[] p : new int[][]{{-10, -10}, {10, -10}, {0, 10}}) {
+            var at = new net.minecraft.core.BlockPos(p[0], 151, p[1]);
+            var server = mc.getSingleplayerServer();
+            CompletableFuture<Integer> f = new CompletableFuture<>();
+            server.execute(() -> f.complete(server.overworld().getBrightness(net.minecraft.world.level.LightLayer.SKY, at)));
+            System.out.println("[Driver] " + name + " daylight at " + at.toShortString() + ": server " + f.get(60, TimeUnit.SECONDS) + ", game "
+                + game(() -> mc.level.getBrightness(net.minecraft.world.level.LightLayer.SKY, at)));
+        }
     }
 
     private static void speed(String name) throws Exception {
@@ -228,8 +249,12 @@ public final class Driver {
             "summon item_frame 3 152 5 {Facing:2b,Invulnerable:1b,Item:{id:\"minecraft:compass\",count:1}}", "tp @a 0 152.5 -4 0 12"
         }) {
             command(c);
+            if (c.startsWith("forceload") && !Boolean.getBoolean("driver.hurry")) {
+                Thread.sleep(8000); // the light of new pieces of the world comes last
+            }
         }
         Thread.sleep(15000);
+        light("day");
         command("time set 6000");
         Thread.sleep(500);
         picture("day");
