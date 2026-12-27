@@ -67,6 +67,6 @@ Bug reports and pull requests are welcome. For a bug, write down your device, th
 
 [GPL 3.0 or later](LICENSE): use it, change it, share it, but keep it open. The name "Crystall" and its icon are not part of that: give a changed version its own. The [rules for forks](https://github.com/Nichtpio1/crystall-ios/blob/main/FORKS.md) of Crystall apply here, too. No piracy.
 
-Parts by others: [SPIRV-Cross](https://github.com/KhronosGroup/SPIRV-Cross) and [shaderc](https://github.com/google/shaderc) (Apache 2.0, `libshaderc.dylib` is a build of it for iOS), the OpenGL headers of the Khronos Group (MIT, in `Natives/external/mesa`).
+Parts by others: [SPIRV-Cross](https://github.com/KhronosGroup/SPIRV-Cross) and [shaderc](https://github.com/google/shaderc) (Apache 2.0; `libshaderc.dylib` is the [build for iOS](https://github.com/khanhduytran0/shaderc) by khanhduytran0), the OpenGL headers of the Khronos Group (MIT, in `Natives/external/mesa`).
 
 Not an official Minecraft product. Not approved by or associated with Mojang, Microsoft or Apple.
