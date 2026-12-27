@@ -1,0 +1,9 @@
+.gradle/
+build/
+run*/
+depends/
+__pycache__/
+*.jar
+.DS_Store
+.idea/
+.vscode/

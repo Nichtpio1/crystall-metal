@@ -1,0 +1,52 @@
+name: Build
+
+# The mod for Macs and the libraries for iPhone and iPad. The results are at the bottom of each run's page
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'pictures/**']
+  pull_request:
+    paths-ignore: ['**.md', 'pictures/**']
+  workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: 21
+          distribution: temurin
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 9.2.1
+      # The shader tools take some minutes to compile: once, then they are kept
+      - uses: actions/cache@v4
+        with:
+          path: ~/metal-tools
+          key: mac-tools-2026.5
+      - name: Mod for Macs
+        run: |
+          bash mods/crystall-metal/mac.sh tools "$HOME/metal-tools"
+          mkdir -p out
+          bash mods/crystall-metal/mac.sh "$PWD/out" "$HOME/metal-tools"
+      - name: Libraries for iPhone and iPad
+        run: bash scripts/metal_engine.sh "$PWD/out" "$(xcrun --sdk iphoneos --show-sdk-path)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Crystall Metal for Mac
+          path: out/mac/*.jar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Libraries for iOS
+          path: out/*.dylib

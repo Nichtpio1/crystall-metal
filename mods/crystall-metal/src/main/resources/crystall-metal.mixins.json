@@ -1,0 +1,24 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.crystall.metal.mixin",
+  "plugin": "net.crystall.metal.MetalPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "BufferBuilderAccessor",
+    "ClientWorldMixin",
+    "GameRendererMixin",
+    "GpuDeviceInfoMixin",
+    "RenderSystemMixin",
+    "SectionBuilderMixin",
+    "SectionRenderStateMixin",
+    "SkyRenderingMixin",
+    "VertexFormatMixin",
+    "VideoOptionsScreenMixin",
+    "WindowMixin",
+    "WorldRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
